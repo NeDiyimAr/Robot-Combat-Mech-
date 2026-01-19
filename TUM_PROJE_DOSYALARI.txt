@@ -1,0 +1,403 @@
+================================================================================
+ROBOT COMBAT MECH - TÜM PROJE DOSYALARI
+================================================================================
+Bu dosya tüm proje dosyalarını içerir. GitHub'a yüklemek için kullanabilirsiniz.
+Tarih: 2026
+================================================================================
+
+================================================================================
+1. INDEX.HTML
+================================================================================
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Combat Mech</title>
+    <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+    <!-- Login/Kayıt Ekranı -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-box">
+                <h1 class="login-title">ROBOT COMBAT MECH</h1>
+                <p class="login-subtitle">Giriş Yap veya Kayıt Ol</p>
+                
+                <!-- Login Form -->
+                <div id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label>Kullanıcı Adı</label>
+                        <input type="text" id="loginUsername" placeholder="Kullanıcı adınızı girin" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Şifre</label>
+                        <input type="password" id="loginPassword" placeholder="Şifrenizi girin" required>
+                    </div>
+                    <button id="loginBtn" class="auth-btn">GİRİŞ YAP</button>
+                    <p class="switch-form">Hesabınız yok mu? <a href="#" id="showRegister">Kayıt Ol</a></p>
+                </div>
+                
+                <!-- Register Form -->
+                <div id="registerForm" class="auth-form hidden">
+                    <div class="form-group">
+                        <label>Kullanıcı Adı</label>
+                        <input type="text" id="registerUsername" placeholder="Kullanıcı adı seçin" required>
+                    </div>
+                    <div class="form-group">
+                        <label>E-posta</label>
+                        <input type="email" id="registerEmail" placeholder="E-posta adresiniz" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Şifre</label>
+                        <input type="password" id="registerPassword" placeholder="Şifre oluşturun" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Şifre Tekrar</label>
+                        <input type="password" id="registerPasswordConfirm" placeholder="Şifreyi tekrar girin" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Profil Resmi (Opsiyonel)</label>
+                        <input type="file" id="profileImage" accept="image/*" class="file-input">
+                        <div class="image-preview-container">
+                            <img id="imagePreview" src="" alt="Önizleme" class="image-preview hidden">
+                        </div>
+                    </div>
+                    <button id="registerBtn" class="auth-btn">KAYIT OL</button>
+                    <p class="switch-form">Zaten hesabınız var mı? <a href="#" id="showLogin">Giriş Yap</a></p>
+                </div>
+                
+                <div id="authError" class="error-message hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menü Ekranı -->
+    <div id="menuScreen" class="menu-screen hidden">
+        <div class="menu-content">
+            <div class="user-info">
+                <div class="user-avatar-container">
+                    <img id="userAvatar" src="" alt="Avatar" class="user-avatar">
+                </div>
+                <div class="user-details">
+                    <h2 id="userName" class="user-name"></h2>
+                    <p class="user-stats">En Yüksek Skor: <span id="userHighScore">0</span></p>
+                    <p class="user-stats">Toplam Oyun: <span id="userGamesPlayed">0</span></p>
+                </div>
+                <button id="profileBtn" class="profile-btn">Profil</button>
+                <button id="logoutBtn" class="logout-btn">Çıkış</button>
+            </div>
+            <h1 class="game-title">ROBOT COMBAT MECH</h1>
+            <p class="game-subtitle">Sci-Fi Savaş Oyunu</p>
+            <button id="startBtn" class="menu-btn">OYUNA BAŞLA</button>
+            <button id="loadSavedGameBtn" class="menu-btn">KAYDEDİLMİŞ OYUNU YÜKLE</button>
+            <button id="achievementsBtn" class="menu-btn">BAŞARIMLAR</button>
+            <button id="leaderboardBtn" class="menu-btn">LİDERLİK TABLOSU</button>
+            <button id="instructionsBtn" class="menu-btn">NASIL OYNANIR</button>
+            
+            <!-- Karakter ve Harita Seçim Ekranı -->
+            <div id="selectionScreen" class="selection-screen hidden">
+                <div class="selection-container">
+                    <h2 class="selection-title">KARAKTER VE HARİTA SEÇİMİ</h2>
+                    
+                    <!-- Karakter Seçimi -->
+                    <div class="selection-section">
+                        <h3>KARAKTER SEÇİN</h3>
+                        <div class="character-grid">
+                            <div class="character-card" data-character="default">
+                                <div class="character-preview default-robot"></div>
+                                <p>Standart Robot</p>
+                                <span class="character-stats">Hız: Orta | Hasar: Orta</span>
+                            </div>
+                            <div class="character-card" data-character="fast">
+                                <div class="character-preview fast-robot"></div>
+                                <p>Hızlı Robot</p>
+                                <span class="character-stats">Hız: Yüksek | Hasar: Düşük</span>
+                            </div>
+                            <div class="character-card" data-character="heavy">
+                                <div class="character-preview heavy-robot"></div>
+                                <p>Ağır Robot</p>
+                                <span class="character-stats">Hız: Düşük | Hasar: Yüksek</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Harita Seçimi -->
+                    <div class="selection-section">
+                        <h3>HARİTA SEÇİN</h3>
+                        <div class="map-grid">
+                            <div class="map-card" data-map="battlefield">
+                                <div class="map-preview battlefield-preview"></div>
+                                <p>Savaş Alanı</p>
+                                <span class="map-desc">Klasik sci-fi savaş alanı</span>
+                            </div>
+                            <div class="map-card" data-map="ruins">
+                                <div class="map-preview ruins-preview"></div>
+                                <p>Harabeler</p>
+                                <span class="map-desc">Yıkık şehir manzarası</span>
+                            </div>
+                            <div class="map-card" data-map="forest">
+                                <div class="map-preview forest-preview"></div>
+                                <p>Orman</p>
+                                <span class="map-desc">Yeşil doğa ortamı</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button id="confirmSelectionBtn" class="menu-btn">OYUNA BAŞLA</button>
+                    <button id="backToMenuBtn2" class="menu-btn">GERİ</button>
+                </div>
+            </div>
+            <div id="instructions" class="instructions hidden">
+                <h3>Kontroller:</h3>
+                <p>← → : Hareket</p>
+                <p>↑ / Space : Zıpla</p>
+                <p>Mouse / F : Ateş Et</p>
+                <p>Düşmanları yen, can topla, hayatta kal!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Başarımlar Ekranı -->
+    <div id="achievementsScreen" class="achievements-screen hidden">
+        <div class="achievements-container">
+            <h2 class="achievements-title">BAŞARIMLAR</h2>
+            <div id="achievementsList" class="achievements-list">
+                <!-- Başarımlar buraya eklenecek -->
+            </div>
+            <button id="backToMenuFromAchievements" class="menu-btn">ANA MENÜ</button>
+        </div>
+    </div>
+
+    <!-- Liderlik Tablosu Ekranı -->
+    <div id="leaderboardScreen" class="leaderboard-screen hidden">
+        <div class="leaderboard-container">
+            <h2 class="leaderboard-title">LİDERLİK TABLOSU</h2>
+            <div id="leaderboardList" class="leaderboard-list">
+                <!-- Liderlik tablosu buraya eklenecek -->
+            </div>
+            <button id="backToMenuFromLeaderboard" class="menu-btn">ANA MENÜ</button>
+        </div>
+    </div>
+
+    <!-- Profil Ekranı -->
+    <div id="profileScreen" class="profile-screen hidden">
+        <div class="profile-container">
+            <div class="profile-box">
+                <h2 class="profile-title">PROFİL</h2>
+                <div class="profile-content">
+                    <div class="profile-image-section">
+                        <div class="profile-image-container">
+                            <img id="profileImageDisplay" src="" alt="Profil Resmi" class="profile-image">
+                            <button id="changeImageBtn" class="change-image-btn">Resim Değiştir</button>
+                            <input type="file" id="changeImageInput" accept="image/*" class="file-input hidden">
+                        </div>
+                    </div>
+                    <div class="profile-info-section">
+                        <div class="info-item">
+                            <label>Kullanıcı Adı:</label>
+                            <span id="profileUsername"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>E-posta:</label>
+                            <span id="profileEmail"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Kayıt Tarihi:</label>
+                            <span id="profileJoinDate"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>En Yüksek Skor:</label>
+                            <span id="profileHighScore">0</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Toplam Oyun:</label>
+                            <span id="profileGamesPlayed">0</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Toplam Düşman Öldürüldü:</label>
+                            <span id="profileEnemiesKilled">0</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Toplam Süre:</label>
+                            <span id="profilePlayTime">0</span> dakika
+                        </div>
+                    </div>
+                </div>
+                <button id="backToMenuBtn" class="menu-btn">ANA MENÜ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Oyun Ekranı -->
+    <div id="gameScreen" class="game-screen hidden">
+        <div class="game-container">
+            <canvas id="gameCanvas"></canvas>
+            <div class="controls">
+                <div class="game-header">
+                    <button id="pauseBtn" class="pause-btn">⏸</button>
+                    <button id="menuBtn" class="menu-btn-small">Menü</button>
+                </div>
+                <h2>Kontroller</h2>
+                <div class="button-row">
+                    <button id="btnLeft" class="control-btn">← Sol</button>
+                    <button id="btnRight" class="control-btn">Sağ →</button>
+                </div>
+                <div class="button-row">
+                    <button id="btnJump" class="control-btn">↑ Zıpla</button>
+                    <button id="btnShoot" class="control-btn">🔫 Ateş</button>
+                </div>
+                <div class="info">
+                    <div class="health-bar-container">
+                        <p>Can: <span id="health">100</span>/<span id="maxHealth">100</span></p>
+                        <div class="health-bar">
+                            <div id="healthBarFill" class="health-bar-fill"></div>
+                        </div>
+                    </div>
+                    <p>Skor: <span id="score">0</span></p>
+                    <p>Düşman: <span id="enemyCount">0</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Duraklatma Ekranı -->
+    <div id="pauseScreen" class="pause-screen hidden">
+        <div class="pause-content">
+            <h2>DURAKLATILDI</h2>
+            <button id="resumeBtn" class="menu-btn">DEVAM ET</button>
+            <button id="saveGameBtn" class="menu-btn">OYUNU KAYDET</button>
+            <button id="loadGameBtn" class="menu-btn">KAYDEDİLMİŞ OYUNU YÜKLE</button>
+            <button id="menuBtn2" class="menu-btn">ANA MENÜ</button>
+        </div>
+    </div>
+
+    <!-- Oyun Bitti Ekranı -->
+    <div id="gameOverScreen" class="game-over-screen hidden">
+        <div class="game-over-content">
+            <h2>OYUN BİTTİ</h2>
+            
+            <div class="stats-container">
+                <div class="stats-section">
+                    <h3>Bu Oyunun İstatistikleri</h3>
+                    <div class="stat-item">
+                        <label>Skor:</label>
+                        <span id="finalScore">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Düşman Öldürüldü:</label>
+                        <span id="finalEnemiesKilled">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Oyun Süresi:</label>
+                        <span id="finalPlayTime">0</span> saniye
+                    </div>
+                    <div class="stat-item">
+                        <label>Toplam Mermi:</label>
+                        <span id="finalBulletsFired">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>İsabet Oranı:</label>
+                        <span id="finalAccuracy">0</span>%
+                    </div>
+                </div>
+                
+                <div class="stats-section">
+                    <h3>Toplam İstatistikler</h3>
+                    <div class="stat-item">
+                        <label>En Yüksek Skor:</label>
+                        <span id="totalHighScore">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Toplam Oyun:</label>
+                        <span id="totalGamesPlayed">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Toplam Düşman Öldürüldü:</label>
+                        <span id="totalEnemiesKilled">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <label>Toplam Oyun Süresi:</label>
+                        <span id="totalPlayTime">0</span> dakika
+                    </div>
+                    <div class="stat-item">
+                        <label>Ortalama Skor:</label>
+                        <span id="averageScore">0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-over-buttons">
+                <button id="restartBtn" class="menu-btn">TEKRAR DENE</button>
+                <button id="menuBtn3" class="menu-btn">ANA MENÜ</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/auth.js"></script>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
+
+================================================================================
+2. PACKAGE.JSON
+================================================================================
+
+{
+  "name": "robot-oyunu",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}
+
+================================================================================
+3. VITE.CONFIG.JS
+================================================================================
+
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  server: {
+    port: 3000,
+    open: true
+  }
+});
+
+================================================================================
+4. .GITIGNORE
+================================================================================
+
+node_modules
+dist
+.DS_Store
+*.log
+.vite
+*.local
+.env
+.env.local
+.env.*.local
+
+================================================================================
+NOT: src/main.js, src/auth.js ve src/style.css dosyaları çok büyük olduğu için
+bu dosyaya dahil edilmedi. Bu dosyaları ayrı ayrı GitHub'a yüklemelisiniz.
+
+GitHub'a yüklenecek dosyalar:
+- index.html (yukarıda)
+- package.json (yukarıda)
+- vite.config.js (yukarıda)
+- .gitignore (yukarıda)
+- README.md
+- src/main.js (ayrı dosya)
+- src/auth.js (ayrı dosya)
+- src/style.css (ayrı dosya)
+
+================================================================================
+

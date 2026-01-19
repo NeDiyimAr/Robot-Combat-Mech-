@@ -1,0 +1,36 @@
+GitHub'a yüklenecek dosyalar listesi:
+
+=== KÖK KLASÖR ===
+index.html
+package.json
+package-lock.json
+README.md
+vite.config.js
+.gitignore
+GITHUB_DESKTOP_ADIMLAR.md
+GITHUB_UPLOAD.md
+GITHUB_WEB_YUKLEME.md
+YUKLENECEK_DOSYALAR.txt
+
+=== src/ KLASÖRÜ ===
+src/auth.js
+src/main.js
+src/style.css
+
+=== UnityRobotGame/ KLASÖRÜ (İsteğe Bağlı) ===
+UnityRobotGame/Assets/Scripts/Bullet.cs
+UnityRobotGame/Assets/Scripts/CameraController.cs
+UnityRobotGame/Assets/Scripts/Enemy.cs
+UnityRobotGame/Assets/Scripts/GameManager.cs
+UnityRobotGame/Assets/Scripts/RobotController.cs
+UnityRobotGame/KURULUM.md
+UnityRobotGame/README.md
+UnityRobotGame/ProjectSettings/ProjectSettings.asset
+UnityRobotGame/ProjectSettings/ProjectVersion.txt
+
+=== YÜKLENMEYECEK DOSYALAR ===
+❌ node_modules/ (çok büyük, gereksiz)
+❌ dist/ (build dosyaları)
+❌ .git/ (varsa)
+❌ *.log (log dosyaları)
+
